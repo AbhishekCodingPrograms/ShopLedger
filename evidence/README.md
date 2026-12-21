@@ -2,6 +2,22 @@
 
 **[Launch the public demo](https://shopledger-workshop-demo.elvenhamster4.chatgpt.site/)** · [Tested Express ZIP](https://github.com/AbhishekCodingPrograms/ShopLedger/archive/4771eab629a239af2c8a20b8ae5a719c9cb77ed8.zip)
 
+## Independent review
+
+Use the [complete review ZIP](https://github.com/AbhishekCodingPrograms/ShopLedger/archive/refs/heads/main.zip) for the new verification scripts. In a fresh extraction run `npm ci --ignore-scripts` and `npm run verify`. The earlier Express ZIP above contains the application and 25 tests.
+
+| Check | Before | After | Evidence |
+|---|---|---|---|
+| Same 25 tests, same installed dependencies | 7 passed, 18 failed | 25 passed, 0 failed | [Original source replay](baseline-summary.txt) · [Current run](verification.txt) |
+| Invalid second line | Request contains a valid first item and 1.5 units of another | HTTP 400, disposable database byte-for-byte unchanged | [Transaction check](../review/transaction.js) |
+| Last packet on credit | 4 physical, 3 reserved, ₹1,232.01 due | 3 physical, 3 reserved, ₹1,478.41 due after restart | [Transaction check](../review/transaction.js) |
+| Reverse the sale twice | First cancellation restores the opening stock and debt | Second returns HTTP 400 and leaves every byte unchanged | [Transaction check](../review/transaction.js) |
+| Browser build | Fictional accounts and new orders generated from the sample catalog | Demo checks pass, including a 404 for export | [Builder](../review/build-demo.js) · [Adapter](../review/runtime.txt) · [Checks](../review/check-demo.js) |
+
+The baseline is a retrospective comparison. I copied the final test directory into a disposable copy of the original ZIP's server, routes, libraries, config and fixture, then ran `node --test --test-reporter=spec` with the same dependencies. The summary retains failing test names and counts. Several assertions cover the same fault. The 18 failures include export hardening beyond the four tickets.
+
+The additional transaction check calls Express over loopback and reads the real JSON store in a temporary folder. The check shuts down both processes, removes that folder and checks the original fixture. The browser build writes to review/dist and refuses an altered sample fixture. Its scripted checks exercise the adapter independently of the live screenshots.
+
 ## Public verification walkthrough
 
 The hosted version uses the app's pricing, inventory, ledger, order and invoice logic with a browser adapter. Fictional transactions stay in the current tab. Judges can use **Reset demo** at any point. The public demo excludes the admin export route and the original customer database.
@@ -30,7 +46,7 @@ The live checks demonstrate the browser experience. The [test log](tests.txt) co
 
 The extracted workshop ZIP matched [68c85a9](https://github.com/AbhishekCodingPrograms/ShopLedger/commit/68c85a9e1cb97c470b4bfd9d1a3f99488cec8639). GitHub identified JayanGupta/ShopLedger as the parent. The four links below are upstream reports. Publishing fixes on the fork leaves upstream issue status under the maintainers' control.
 
-The workspace began without Git metadata. Publication commits group the already tested work by concern. They do not represent the timing of the earlier test runs. The history below summarizes observed session results. Only the linked final test log is a captured full run.
+The workspace began without Git metadata. Publication commits group the already tested work by concern. They do not represent the timing of the earlier test runs. The history below summarizes observed session results. The linked logs distinguish recorded runs from the later replay.
 
 ## Issue-to-code review
 
@@ -52,6 +68,19 @@ The workspace began without Git metadata. Publication commits group the already 
 ## Model and effort record
 
 The assistant used Codex. The publication session identifies the GPT-6 family. Exact earlier model selections, configured reasoning-effort levels, token counts, costs and per-stage timings were unavailable. The following describes the work performed, without assigning unverified settings.
+
+### Selected instructions and decisions
+
+These short excerpts come from the workshop conversation. They document scope and decision points. No historical effort setting is inferred from the wording.
+
+| User instruction | Decision and stopping condition |
+|---|---|
+| “Characterization-test step ONLY: do not fix anything.” | Kept the first seven checks in memory. Recorded the unexpected results before changing their expectations. |
+| “Make the smallest fix” | Read the existing cancelled-status guard and kept it. Changed inventory lookup and reversal, then tested the repeated request. |
+| “never mutate the original data/db.json” | Used disposable copies for HTTP writes and compared the fixture checksum. The final check also verifies the persisted state after a process restart. |
+| “USE DEMO DATA ONLY” | Kept the file-backed app local. Generated fictional accounts and isolated changes per browser tab. Verified checkout, audit and reset on the hosted page. |
+
+The main engineering trade-off was keeping the existing store for realistic regression tests while avoiding a public writable shop database. The live adapter cannot establish restart durability. The separate Express check supplies that evidence.
 
 | Stage | Capability selected | Why |
 |---|---|---|

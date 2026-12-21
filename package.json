@@ -5,7 +5,8 @@
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
-    "test": "node --test"
+    "test": "node --test",
+    "verify": "node --test && node review/transaction.js && node review/build-demo.js && node review/check-demo.js"
   },
   "author": "Rohit <rohit@shopledger.invalid>",
   "license": "ISC",

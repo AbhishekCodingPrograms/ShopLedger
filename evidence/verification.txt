@@ -1,0 +1,42 @@
+
+> shopledger@0.8.4 verify
+> node --test && node review/transaction.js && node review/build-demo.js && node review/check-demo.js
+
+✔ export requires an enabled key and a bearer header (159.4109ms)
+✔ history is newest first across months and years (49.4068ms)
+✔ January 2022 and mixed-format ranges include both endpoints (1.0692ms)
+✔ fiscal year changes in April (2.7129ms)
+✔ Meera Joshi settlement adds numeric amounts and preserves paise (5.0418ms)
+✔ invalid payment leaves the ledger unchanged (1.1373ms)
+✔ accepts qty 1 with stock 1, reserved 0 (6.0166ms)
+✔ rejects qty 2 with stock 1, reserved 0 (0.3069ms)
+✔ CURRENT BEHAVIOUR: accepts qty 0 with stock 1, reserved 0 (1.7493ms)
+✔ accepts qty 1 with stock 4, reserved 3 (0.2337ms)
+✔ rejects qty 2 with stock 4, reserved 3 (0.2159ms)
+✔ CURRENT BEHAVIOUR: accepts qty 0 with stock 4, reserved 3 (0.1587ms)
+✔ cancellation restores physical stock and preserves reservations (12.3701ms)
+✔ combined lines can exhaust sellable stock but cannot exceed it (0.389ms)
+✔ the last sellable unit can be sold (0.3323ms)
+✔ cancelling twice restores the last unit exactly once (2.9573ms)
+✔ all eight sample invoices reconcile with checkout (4.8191ms)
+✔ invoice matches ledger for order #1002 (2.7406ms)
+✔ invoice matches ledger for order #1004 (0.5555ms)
+✔ invoice matches ledger for order #1003 (0.4126ms)
+✔ reconciliation still flags an incorrect ledger total (0.4394ms)
+✔ pending order 1007 restores both products exactly once (7.7875ms)
+✔ invalid quantities reject the entire order without a debit, stock change or save (289.3368ms)
+✔ whole quantities deduct exactly the ordered units (18.2459ms)
+✔ digit strings and integers in one order deduct and persist as numbers (9.3765ms)
+ℹ tests 25
+ℹ suites 0
+ℹ pass 25
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1490.0805
+PASS Invalid second line rejected. Database bytes unchanged.
+PASS Last unit sold on credit. Invoice 246.40. Repeat sale blocked.
+PASS Restart preserved the sale. Cancellation restored stock and credit once.
+PASS Payment leaves 732.01 due. January orders are 1004, 1003, 1002.
+demo checks pass

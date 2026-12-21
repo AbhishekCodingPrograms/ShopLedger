@@ -4,6 +4,7 @@
 
 - Read README.md and inspect the current diff. Preserve unrelated changes. Use CommonJS and the existing route and library boundaries.
 - Install the locked dependencies with `npm ci --ignore-scripts`. Run `npm test` before and after a change. Run `git diff --check` in a Git checkout.
+- Before release use `npm run verify` from a fresh fixture. It also runs the restart and demo checks. Never deploy the project root. The static demo output is review/dist only.
 - Reproduce the reported behavior first. Add a focused regression test and verify that it fails for the intended reason before changing the implementation.
 
 ## Protect the shop

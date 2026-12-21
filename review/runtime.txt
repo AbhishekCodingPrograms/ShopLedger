@@ -1,0 +1,36 @@
+const paths=[],cache={config},key='shopledger-demo-1';
+let db=structuredClone(seed);
+try{db=JSON.parse(sessionStorage.getItem(key))||db}catch{}
+cache['lib/store']={read:()=>structuredClone(db),write:value=>{db=value;try{sessionStorage.setItem(key,JSON.stringify(db))}catch{}},appendAudit:(d,action,details)=>d.auditLog.unshift({action,details,ts:new Date().toISOString()})};
+cache.express={Router:()=>({get:(p,f)=>paths.push(['GET',p,f]),post:(p,f)=>paths.push(['POST',p,f])})};
+function load(name){
+ if(cache[name])return cache[name];
+ const mod={exports:{}};
+ modules[name](mod,mod.exports,p=>load(p.replace(/^\.\.\//,'').replace(/^\.\//,'lib/')));
+ return cache[name]=mod.exports
+}
+Object.keys(modules).filter(n=>n.startsWith('routes/')).forEach(load);
+function request(method,url,body={}){
+ const u=new URL(url,'https://demo.invalid');
+ for(const [m,p,fn] of paths){
+  const match=u.pathname.match(new RegExp('^/api'+p.replace(':id','([0-9]+)')+'$'));
+  if(!match||method!==m)continue;
+  let status=200,data;
+  const safe={...body};
+  for(const k of ['customer','note','mode','coupon','status','paymentMode','reason'])if(typeof safe[k]==='string')safe[k]=safe[k].replace(/[<>&]/g,'');
+  fn({body:safe,params:{id:match[1]},query:Object.fromEntries(u.searchParams)}, {status(n){status=n;return this},json(d){data=d}});
+  return {status,data}
+ }
+ return {status:404}
+}
+function invoice(id){return load('lib/invoice').render(load('lib/orders').get(db,id))}
+if(typeof document!=='undefined'){
+ document.getElementById('reset-demo').onclick=()=>{try{sessionStorage.removeItem(key)}catch{} location.reload()};
+ document.addEventListener('click',e=>{
+ const link=e.target.closest('a[href^="#invoice-"]');if(!link)return;
+ e.preventDefault();const url=URL.createObjectURL(new Blob([invoice(link.hash.slice(9))],{type:'text/html;charset=utf-8'}));
+ window.open(url,'_blank','noopener');setTimeout(()=>URL.revokeObjectURL(url),60000)
+ })
+}
+return {request,invoice}
+})();

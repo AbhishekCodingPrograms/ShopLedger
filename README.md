@@ -6,13 +6,18 @@ A shop sells the last available packet of chilli powder. Three other packets bel
 
 This workshop fork of [JayanGupta/ShopLedger](https://github.com/JayanGupta/ShopLedger) follows that transaction across inventory, customer credit, GST invoices and order history. It keeps the existing Express app and browser UI.
 
+**One test suite, two revisions.** Replaying the same 25 checks against the original source gave [7 passes and 18 failures](evidence/baseline-summary.txt). The [current run](evidence/verification.txt) passed all 25. Several tests cover each issue. The replay also checks export access.
+
+**Judge shortcut** · Download the [complete review ZIP](https://github.com/AbhishekCodingPrograms/ShopLedger/archive/refs/heads/main.zip), extract it and run `npm ci --ignore-scripts` followed by `npm run verify` on Node.js 26. This runs the tests, sells the last unit on credit in a disposable copy, restarts Express, cancels twice and checks the browser demo. The earlier pinned Express ZIP above predates the review scripts.
+
 **[Codex Evidence Pack](evidence/README.md)** · [Test output](evidence/tests.txt) · [Contributor guide](AGENTS.md) · [Commit history](https://github.com/AbhishekCodingPrograms/ShopLedger/commits/main/)
 
 ## Try the last-unit sale in one minute
 
 1. Open the public demo and choose **Reset demo**. Search for **SPC-001**. Four packets are physically present, three reserved and one available.
 2. Add one packet and select **Place Order & Commit Stock**. The ₹220 price plus ₹26.40 GST gives ₹246.40 for order **#1009**.
-3. Open **Inventory & GST Audit**. All nine active invoices should balance. Use **Reset demo** to start again.
+3. Open **Inventory & GST Audit**. All nine active invoices should balance.
+4. In **Order History**, cancel #1009. Return to **New Order** and search SPC-001. The sellable count should return to one with all three reservations intact. Choose **Reset demo** to clear the cancellation history.
 
 | Opening dashboard | Sale confirmed | GST audit after sale |
 |---|---|---|
