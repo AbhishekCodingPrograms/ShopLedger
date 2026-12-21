@@ -1,5 +1,27 @@
 # Codex Evidence Pack | ShopLedger
 
+**[Launch the public demo](https://shopledger-workshop-demo.elvenhamster4.chatgpt.site/)** · [Tested Express ZIP](https://github.com/AbhishekCodingPrograms/ShopLedger/archive/4771eab629a239af2c8a20b8ae5a719c9cb77ed8.zip)
+
+## Public verification walkthrough
+
+The hosted version uses the app's pricing, inventory, ledger, order and invoice logic with a browser adapter. Fictional transactions stay in the current tab. Judges can use **Reset demo** at any point. The public demo excludes the admin export route and the original customer database.
+
+| Starting state | Last sellable unit sold | After checkout |
+|---|---|---|
+| [![Eight orders, twelve SKUs](dashboard.jpg)](dashboard.jpg) | [![Sale 1009 for ₹246.40](sale.jpg)](sale.jpg) | [![Nine active invoices balanced](audit.jpg)](audit.jpg) |
+
+These captures come from one live browser session. Select any image for the full view. After reset, search **SPC-001**, choose quantity 1 and place a cash order. The confirmation stays visible after the cart clears.
+
+| Verification layer | Observed result |
+|---|---|
+| Public access | Anonymous HTTPS requests retrieved the site. Both JavaScript files and the stylesheet matched the tested build byte for byte. |
+| Live checkout | Eight orders became nine. Revenue rose from ₹6,176.48 to ₹6,422.88, a ₹246.40 increase. One SKU sold out. |
+| Live audit and reset | Order 1009 showed ₹246.40 in both totals. All nine invoices balanced. Reset restored eight orders and the last available unit. |
+| Demo code checks | Tested overselling, cancellation and repeat rejection, Khata debit and payment, date ranges, invoice 1004, invalid quantity rejection and absence of admin export in the generated bundle. |
+| Express release | Clean extraction, locked install and 25 passing tests. The homepage, January order filter, reconciliation report and invoice 1002 returned HTTP 200. All 32 packaged files matched the pinned GitHub source download. |
+
+The live checks demonstrate the browser experience. The [test log](tests.txt) covers the Express implementation. Use the pinned ZIP for the original fixture and HTTP API tests. The two datasets deliberately differ.
+
 **Review question** — Can a cashier trust the stock count, customer balance and printed bill after a transaction?
 
 [Run the demo](../README.md) · [Architecture](../docs/architecture.svg) · [Captured test run](tests.txt) · [Public history](https://github.com/AbhishekCodingPrograms/ShopLedger/commits/main/)
@@ -42,4 +64,4 @@ The assistant used Codex. The publication session identifies the GPT-6 family. E
 
 In an untouched extraction run `npm ci --ignore-scripts` and `node --test --test-reporter=spec`. Compare test names and counts with [tests.txt](tests.txt). Durations vary. To verify the fixture on Windows run `Get-FileHash data/db.json`. The demo checklist in the README exercises actual writes, so use a separate disposable extraction.
 
-**Limits.** No live deployment, historical balance repair, load testing or tax compliance review was performed. Direct inventory.check still accepts zero, recorded by two characterization tests. POST /api/orders enforces positive whole quantities before it calls that helper.
+**Limits.** The public demo is isolated per tab. Shared multi-user storage, historical balance repair, load testing and tax compliance review are outside the workshop scope. Direct inventory.check still accepts zero, recorded by two characterization tests. POST /api/orders enforces positive whole quantities before it calls that helper.
