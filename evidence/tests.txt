@@ -1,0 +1,33 @@
+✔ export requires an enabled key and a bearer header (148.7586ms)
+✔ history is newest first across months and years (34.7033ms)
+✔ January 2022 and mixed-format ranges include both endpoints (0.6696ms)
+✔ fiscal year changes in April (4.0644ms)
+✔ Meera Joshi settlement adds numeric amounts and preserves paise (5.5526ms)
+✔ invalid payment leaves the ledger unchanged (0.9232ms)
+✔ accepts qty 1 with stock 1, reserved 0 (2.7791ms)
+✔ rejects qty 2 with stock 1, reserved 0 (0.2738ms)
+✔ CURRENT BEHAVIOUR: accepts qty 0 with stock 1, reserved 0 (0.2702ms)
+✔ accepts qty 1 with stock 4, reserved 3 (0.1662ms)
+✔ rejects qty 2 with stock 4, reserved 3 (0.1762ms)
+✔ CURRENT BEHAVIOUR: accepts qty 0 with stock 4, reserved 3 (0.1549ms)
+✔ cancellation restores physical stock and preserves reservations (8.9022ms)
+✔ combined lines can exhaust sellable stock but cannot exceed it (0.6916ms)
+✔ the last sellable unit can be sold (0.3144ms)
+✔ cancelling twice restores the last unit exactly once (0.5311ms)
+✔ all eight sample invoices reconcile with checkout (5.619ms)
+✔ invoice matches ledger for order #1002 (3.6517ms)
+✔ invoice matches ledger for order #1004 (0.4292ms)
+✔ invoice matches ledger for order #1003 (0.3942ms)
+✔ reconciliation still flags an incorrect ledger total (0.3821ms)
+✔ pending order 1007 restores both products exactly once (7.2077ms)
+✔ invalid quantities reject the entire order without a debit, stock change or save (287.937ms)
+✔ whole quantities deduct exactly the ordered units (17.2782ms)
+✔ digit strings and integers in one order deduct and persist as numbers (9.8349ms)
+ℹ tests 25
+ℹ suites 0
+ℹ pass 25
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1412.5999
