@@ -4,6 +4,19 @@
 
 ## Independent review
 
+### Hosted CI evidence
+
+The [workflow commit](https://github.com/AbhishekCodingPrograms/ShopLedger/commit/c90b98439b132972c4e2d862777680ccb0efe5dd) triggered [GitHub Actions run 51029350714](https://github.com/AbhishekCodingPrograms/ShopLedger/actions/runs/51029350714) on push. Both jobs completed successfully.
+
+| Ubuntu runner | Locked install | Tests, Express restart and demo checks | Fixture and lockfile unchanged |
+|---|---|---|---|
+| [Node.js 24](https://github.com/AbhishekCodingPrograms/ShopLedger/actions/runs/51029350714/job/157549084485) | Passed | Passed | Passed |
+| [Node.js 26](https://github.com/AbhishekCodingPrograms/ShopLedger/actions/runs/51029350714/job/157549085020) | Passed | Passed | Passed |
+
+Open either job and expand **Run tests, restart scenario and demo checks** for the runner output. The [workflow](../.github/workflows/ci.yml) runs on every push, including documentation changes. It also supports manual dispatch from [Actions](https://github.com/AbhishekCodingPrograms/ShopLedger/actions/workflows/ci.yml). The two jobs run the same suite on different runtimes. Count the 25 distinct tests once.
+
+The workflow uses read-only repository access, pins both actions to commits and runs `npm ci --ignore-scripts --no-audit --no-fund` followed by `npm run verify`. It checks the tracked database and lockfile even if verification fails. The live browser walkthrough below is a separate manual check.
+
 Use the [complete review ZIP](https://github.com/AbhishekCodingPrograms/ShopLedger/archive/refs/heads/main.zip) for the new verification scripts. In a fresh extraction run `npm ci --ignore-scripts` and `npm run verify`. The earlier Express ZIP above contains the application and 25 tests.
 
 | Check | Before | After | Evidence |

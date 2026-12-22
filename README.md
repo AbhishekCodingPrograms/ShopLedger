@@ -1,5 +1,7 @@
 # ShopLedger | Can a sale be reversed without losing stock?
 
+[![ShopLedger CI on main](https://github.com/AbhishekCodingPrograms/ShopLedger/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/AbhishekCodingPrograms/ShopLedger/actions/workflows/ci.yml)
+
 **[Open the live demo](https://shopledger-workshop-demo.elvenhamster4.chatgpt.site/)** · [Download the tested Express release](https://github.com/AbhishekCodingPrograms/ShopLedger/archive/4771eab629a239af2c8a20b8ae5a719c9cb77ed8.zip) · [Verification and screenshots](evidence/README.md)
 
 A shop sells the last available packet of chilli powder. Three other packets belong to a wholesale reservation. If the buyer cancels, the shop should have one packet to sell again, the reservation should still hold three, and a second cancellation should change nothing.
@@ -11,6 +13,12 @@ This workshop fork of [JayanGupta/ShopLedger](https://github.com/JayanGupta/Shop
 **Judge shortcut** · Download the [complete review ZIP](https://github.com/AbhishekCodingPrograms/ShopLedger/archive/refs/heads/main.zip), extract it and run `npm ci --ignore-scripts` followed by `npm run verify` on Node.js 26. This runs the tests, sells the last unit on credit in a disposable copy, restarts Express, cancels twice and checks the browser demo. The earlier pinned Express ZIP above predates the review scripts.
 
 **[Codex Evidence Pack](evidence/README.md)** · [Test output](evidence/tests.txt) · [Contributor guide](AGENTS.md) · [Commit history](https://github.com/AbhishekCodingPrograms/ShopLedger/commits/main/)
+
+## Continuous integration
+
+Every push runs [ShopLedger CI](.github/workflows/ci.yml) on Ubuntu with Node.js 24 and 26. Each job installs locked dependencies, runs the full test suite, verifies a sale across an Express restart, rebuilds and checks the browser demo, and checks that the tracked fixture and lockfile are unchanged. The demo checks run locally on the runner. CI does not deploy the site.
+
+[First successful run](https://github.com/AbhishekCodingPrograms/ShopLedger/actions/runs/51029350714) · [Latest runs and manual reruns](https://github.com/AbhishekCodingPrograms/ShopLedger/actions/workflows/ci.yml)
 
 ## Try the last-unit sale in one minute
 
